@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Data Storage Program</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            text-align:center;
+            padding:20px;
+        }
+        .box{
+            background:white;
+            padding:20px;
+            margin:auto;
+            width:350px;
+            box-shadow:0 0 10px gray;
+            border-radius:10px;
+        }
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px;
+        }
+        button{
+            padding:10px 20px;
+            background:#2a9d8f;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Store Data in Cloud</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="dept" placeholder="Enter Department">
+
+    <button onclick="saveData()">Save to Cloud</button>
+
+    <h3>Cloud Stored Data</h3>
+    <div id="output"></div>
+</div>
+
+<!-- Firebase Libraries -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+
+// Firebase configuration (replace with your own keys)
+var firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Function to store data in cloud
+function saveData(){
+    var name = document.getElementById("name").value;
+    var dept = document.getElementById("dept").value;
+
+    firebase.database().ref("students").push({
+        studentName: name,
+        department: dept
+    });
+
+    alert("Data Stored Successfully in Cloud");
+}
+
+// Function to retrieve data from cloud
+firebase.database().ref("students").on("value", function(snapshot){
+    var data = snapshot.val();
+    var html = "";
+
+    for(var key in data){
+        html += "<p>Name: " + data[key].studentName + 
+                " | Dept: " + data[key].department + "</p>";
+    }
+
+    document.getElementById("output").innerHTML = html;
+});
+
+</script>
+
+</body>
+</html>
